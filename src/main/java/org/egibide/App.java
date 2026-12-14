@@ -16,12 +16,10 @@ public class App
             // Establecer la conexión con la BBDD
             Connection con = DriverManager.getConnection("jdbc:sqlite:db/db.sqlite");
 
-            // Actividad 1
             System.out.println("ACTIVIDAD 1");
             actividad1(con);
             System.out.println("-----------");
 
-            // Actividad 2
             System.out.println("ACTIVIDAD 2A");
             actividad2a(con);
             System.out.println("------------");
@@ -106,11 +104,10 @@ public class App
         ResultSet rs2 = stmt.executeQuery("SELECT EMP_NO, APELLIDO, SALARIO FROM EMPLEADOS WHERE SALARIO=(SELECT MAX(SALARIO) FROM EMPLEADOS) LIMIT 1");
 
         // Recorremos el resultado
-
         while (rs2.next()) {
-            empNo = rs.getInt("EMP_NO");
-            apellido = rs.getString("APELLIDO");
-            salario = rs.getFloat("SALARIO");
+            empNo = rs2.getInt("EMP_NO");
+            apellido = rs2.getString("APELLIDO");
+            salario = rs2.getFloat("SALARIO");
             System.out.println(empNo + " " +
                     apellido + " " +
                     salario);
@@ -123,13 +120,14 @@ public class App
     }
 
     private static void actividad2c(Connection con, String[] args) throws SQLException {
-        // Preparación de la consulta
         if (args.length != 1) {
             System.err.println("Error en los argumentos, es necesario indicar un único apellido");
         } else {
             System.out.println(args[0]);
             Statement stmt = con.createStatement();
-            ResultSet rs = stmt.executeQuery("SELECT EMP_NO, APELLIDO, SALARIO FROM EMPLEADOS WHERE APELLIDO=\"" + args[0] + "\"");
+            String sql = "SELECT EMP_NO, APELLIDO, SALARIO FROM EMPLEADOS WHERE APELLIDO=\"" + args[0] + "\"";
+            System.out.println(sql);
+            ResultSet rs = stmt.executeQuery(sql);
 
             // Recorremos el resultado
             int empNo = 0;
